@@ -72,3 +72,30 @@ jobs:
           name: test-results-${{ matrix.shard }}
           path: test-results/
           retention-days: 7
+
+      # One self-contained page per shard (first attempt only), viewable in the browser
+      - name: Build screenshot diff page
+        if: failure()
+        run: |
+          diffs=$(find test-results -name '*-diff.png' -not -path '*-retry*' | sort)
+          [ -n "$diffs" ] || exit 0
+          out=screenshot-diffs-${{ matrix.shard }}.html
+          echo '<!doctype html><meta charset="utf-8"><title>Screenshot diffs</title><body style="font-family:sans-serif">' > "$out"
+          for diff in $diffs; do
+            base=${diff%-diff.png}
+            echo "<h3>${base#test-results/}</h3><div style=\"display:flex;gap:8px\">" >> "$out"
+            for kind in expected actual diff; do
+              [ -f "$base-$kind.png" ] || continue
+              echo "<figure style=\"flex:1;margin:0\"><figcaption>$kind</figcaption><img style=\"max-width:100%\" src=\"data:image/png;base64,$(base64 -w0 "$base-$kind.png")\"></figure>" >> "$out"
+            done
+            echo '</div>' >> "$out"
+          done
+
+      - name: Upload screenshot diff page
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: failure()
+        with:
+          path: screenshot-diffs-${{ matrix.shard }}.html
+          archive: false
+          if-no-files-found: ignore
+          retention-days: 7
