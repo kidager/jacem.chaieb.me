@@ -9,6 +9,7 @@ import '~/assets/style/main.scss'
     <SocialPane />
     <Footer />
   </div>
+  <SeasonalEffect />
 </template>
 
 <style lang="scss" scoped>

@@ -2,6 +2,8 @@ import { test, expect } from '@playwright/test'
 
 test.describe('Responsive layout', () => {
   test.beforeEach(async ({ page }) => {
+    // Outside December, so the seasonal effect never shows up in screenshots
+    await page.clock.setFixedTime(new Date('2026-06-15T12:00:00'))
     await page.goto('/')
     await page.waitForLoadState('networkidle')
   })
