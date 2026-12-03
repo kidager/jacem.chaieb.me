@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.8.1](https://github.com/kidager/jacem.chaieb.me/compare/v1.8.0...v1.8.1) (2026-12-03)
+
+
+### Build System
+
+* **deps:** bump the npm_and_yarn group across 1 directory with 3 updates ([e11fac4](https://github.com/kidager/jacem.chaieb.me/commit/e11fac47ae32fac455a8f4f8890e94fa7e904b6a))
+
 ## [1.8.0](https://github.com/kidager/jacem.chaieb.me/compare/v1.7.28...v1.8.0) (2026-12-03)
 
 
