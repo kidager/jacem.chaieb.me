@@ -5,7 +5,7 @@
   "repository": "github:kidager/jacem.chaieb.me",
   "resolutions": {
     "js-yaml": "^5.5.0",
-    "glob": "^14.0.6"
+    "glob": "^15.0.0"
   },
   "scripts": {
     "build": "nuxt build",
@@ -43,7 +43,7 @@
     "vue-eslint-parser": "^10.4.2"
   },
   "dependencies": {
-    "glob": "^14.0.6",
+    "glob": "^15.0.0",
     "js-yaml": "^5.5.0",
     "three": "^0.187"
   }
