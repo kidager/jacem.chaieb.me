@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.9.0](https://github.com/kidager/jacem.chaieb.me/compare/v1.8.2...v1.9.0) (2026-12-03)
+
+
+### Features
+
+* **seasonal:** ramp snow up to Dec 24 then fade out, shake confetti with the mouse ([37a2e8d](https://github.com/kidager/jacem.chaieb.me/commit/37a2e8d495bc3553fdfdbe24249761e96d905a76))
+
 ## [1.8.2](https://github.com/kidager/jacem.chaieb.me/compare/v1.8.1...v1.8.2) (2026-12-03)
 
 
