@@ -1,5 +1,27 @@
 # Changelog
 
+## [1.8.0](https://github.com/kidager/jacem.chaieb.me/compare/v1.7.28...v1.8.0) (2026-12-03)
+
+
+### Features
+
+* **seasonal:** add December snow and Dec 5th confetti ([b80305c](https://github.com/kidager/jacem.chaieb.me/commit/b80305ce67a9d3f097505eec63895990698eb380))
+
+
+### Dependencies
+
+* bump the minor-versions group across 1 directory with 6 updates ([14891ee](https://github.com/kidager/jacem.chaieb.me/commit/14891eebacdcbab236bd4bd4259650d5895f18d1))
+
+
+### Tests
+
+* **e2e:** run visual tests against the production build ([a506444](https://github.com/kidager/jacem.chaieb.me/commit/a5064443c652817a986b95ae3c42f71c3a100a63))
+
+
+### Continuous Integration
+
+* **e2e:** upload a browser-viewable screenshot diff page on failure ([29cd3f2](https://github.com/kidager/jacem.chaieb.me/commit/29cd3f2e95ddd133a5cfb29666c4085bfbb4a2f7))
+
 ## [1.7.28](https://github.com/kidager/jacem.chaieb.me/compare/v1.7.27...v1.7.28) (2026-11-15)
 
 
