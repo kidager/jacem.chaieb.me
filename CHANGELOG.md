@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.8.2](https://github.com/kidager/jacem.chaieb.me/compare/v1.8.1...v1.8.2) (2026-12-03)
+
+
+### Dependencies
+
+* bump glob from 14.0.6 to 15.0.0 ([9bbc822](https://github.com/kidager/jacem.chaieb.me/commit/9bbc82245e9d9bcac24559dc477b4905d6a3a2f7))
+
 ## [1.8.1](https://github.com/kidager/jacem.chaieb.me/compare/v1.8.0...v1.8.1) (2026-12-03)
 
 
