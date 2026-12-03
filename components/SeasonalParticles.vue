@@ -4,7 +4,8 @@
 import { ref, onMounted, onUnmounted } from 'vue'
 import { useSeasonMotion } from '~/composables/useSeasonMotion'
 
-const props = defineProps<{ mode: 'snow' | 'confetti' }>()
+// intensity: 0..1 share of the full particle count
+const props = defineProps<{ mode: 'snow' | 'confetti', intensity: number }>()
 
 const CONFETTI_COLORS = ['#ff5722', '#ffc107', '#ffeb3b', '#4caf50', '#00bcd4', '#2196f3', '#9c27b0', '#e91e63']
 // Max sideways wind from the mouse, in px/s: a light breeze, not a gust
@@ -85,7 +86,8 @@ const resize = () => {
   canvas.value.height = height * ratio
   canvas.value.getContext('2d')?.setTransform(ratio, 0, 0, ratio, 0, 0)
 
-  const count = Math.round(Math.min(60, Math.max(20, (width * height) / 25000)))
+  const fullCount = Math.min(60, Math.max(20, (width * height) / 25000))
+  const count = Math.max(5, Math.round(fullCount * props.intensity))
   while (particles.length < count) {particles.push(createParticle())}
   particles.length = count
 }
@@ -179,6 +181,7 @@ onUnmounted(() => {
     ref="canvas"
     class="seasonal-effect"
     :data-mode="mode"
+    :data-intensity="intensity.toFixed(2)"
     aria-hidden="true"
   />
 </template>

@@ -13,6 +13,11 @@ const SHAKE_THRESHOLD = 25
 const SHAKE_COOLDOWN = 1000
 // Below this gravity magnitude (device lying flat) the direction is too noisy to follow
 const MIN_GRAVITY = 2
+// Mouse shake: this many quick left/right reversals within the window
+const MOUSE_SHAKE_REVERSALS = 3
+const MOUSE_SHAKE_WINDOW = 600
+// px per ms: slower movement is normal pointing, not shaking
+const MOUSE_SHAKE_SPEED = 0.5
 
 export function useSeasonMotion(onShake: () => void): SeasonMotion {
   const motion: SeasonMotion = { wind: 0, gravityX: 0, gravityY: 1 }
@@ -20,12 +25,40 @@ export function useSeasonMotion(onShake: () => void): SeasonMotion {
   let usingDevice = false
   let isIOS = false
   let lastShake = 0
+  let lastMouse = { x: 0, time: 0, direction: 0 }
+  let reversals: number[] = []
+
+  const shake = () => {
+    const now = Date.now()
+    if (now - lastShake < SHAKE_COOLDOWN) {return}
+    lastShake = now
+    onShake()
+  }
+
+  const detectMouseShake = (event: MouseEvent) => {
+    const now = event.timeStamp
+    const dx = event.clientX - lastMouse.x
+    const dt = now - lastMouse.time
+    lastMouse = { ...lastMouse, x: event.clientX, time: now }
+    if (Math.abs(dx) < 4 || dt <= 0 || Math.abs(dx) / dt < MOUSE_SHAKE_SPEED) {return}
+
+    const direction = Math.sign(dx)
+    if (lastMouse.direction !== 0 && direction !== lastMouse.direction) {
+      reversals = [...reversals.filter((time) => now - time < MOUSE_SHAKE_WINDOW), now]
+      if (reversals.length >= MOUSE_SHAKE_REVERSALS) {
+        reversals = []
+        shake()
+      }
+    }
+    lastMouse.direction = direction
+  }
 
   const handleMouseMove = (event: MouseEvent) => {
     if (usingDevice) {return}
     const offset = (event.clientX / window.innerWidth) * 2 - 1
     const strength = Math.max(0, Math.abs(offset) - DEAD_ZONE) / (1 - DEAD_ZONE)
     motion.wind = Math.sign(offset) * strength
+    detectMouseShake(event)
   }
 
   const handleMouseLeave = () => {
@@ -47,11 +80,7 @@ export function useSeasonMotion(onShake: () => void): SeasonMotion {
       motion.gravityY = Math.cos(angle)
     }
 
-    const now = Date.now()
-    if (Math.hypot(g.x, g.y, g.z) > SHAKE_THRESHOLD && now - lastShake > SHAKE_COOLDOWN) {
-      lastShake = now
-      onShake()
-    }
+    if (Math.hypot(g.x, g.y, g.z) > SHAKE_THRESHOLD) {shake()}
   }
 
   // Local preview only: press "s" to shake, stripped from production builds
