@@ -4,8 +4,8 @@
   "license": "UNLICENSE",
   "repository": "github:kidager/jacem.chaieb.me",
   "resolutions": {
-    "js-yaml": "^5.5.0",
-    "glob": "^15.0.0"
+    "js-yaml": "^5.5.1",
+    "glob": "^15.0.2"
   },
   "scripts": {
     "build": "nuxt build",
@@ -24,27 +24,27 @@
   "devDependencies": {
     "@eslint/eslintrc": "^3.3.6",
     "@eslint/js": "^10.0.1",
-    "@nuxtjs/color-mode": "^4.1.0",
-    "@playwright/test": "^1.65.1",
+    "@nuxtjs/color-mode": "^4.2.0",
+    "@playwright/test": "^1.65.2",
     "@types/node": "^26.6.11",
     "@types/three": "^0.187",
-    "@typescript-eslint/eslint-plugin": "^8.74.0",
-    "@typescript-eslint/parser": "^8.74.0",
+    "@typescript-eslint/eslint-plugin": "^8.75.0",
+    "@typescript-eslint/parser": "^8.75.0",
     "eslint": "^10.16.0",
     "eslint-plugin-compat": "^7.0.2",
     "eslint-plugin-deprecate": "^0.9.0",
-    "eslint-plugin-vue": "^10.12.1",
-    "globals": "^17.14.0",
-    "nuxt": "^4.7.0",
+    "eslint-plugin-vue": "^10.13.0",
+    "globals": "^17.15.0",
+    "nuxt": "^4.7.1",
     "sass": "^1.108.2",
-    "stylelint": "^18.1.0",
+    "stylelint": "^18.2.0",
     "stylelint-config-recommended-scss": "^18.0.0",
     "typescript": "^6.0.3",
-    "vue-eslint-parser": "^10.4.2"
+    "vue-eslint-parser": "^10.5.1"
   },
   "dependencies": {
-    "glob": "^15.0.0",
-    "js-yaml": "^5.5.0",
+    "glob": "^15.0.2",
+    "js-yaml": "^5.5.1",
     "three": "^0.187"
   }
 }
