@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.9.1](https://github.com/kidager/jacem.chaieb.me/compare/v1.9.0...v1.9.1) (2026-12-13)
+
+
+### Dependencies
+
+* bump actions/setup-node ([049d80b](https://github.com/kidager/jacem.chaieb.me/commit/049d80b1e85e3685a2a5ca2f538f2bee7725e905))
+* bump the minor-versions group across 1 directory with 11 updates ([d24643e](https://github.com/kidager/jacem.chaieb.me/commit/d24643eb47e1cec4c375e522a79776528ae4cf54))
+
 ## [1.9.0](https://github.com/kidager/jacem.chaieb.me/compare/v1.8.2...v1.9.0) (2026-12-03)
 
 
