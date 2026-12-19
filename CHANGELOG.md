@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.9.2](https://github.com/kidager/jacem.chaieb.me/compare/v1.9.1...v1.9.2) (2026-12-19)
+
+
+### Dependencies
+
+* bump marocchino/sticky-pull-request-comment from 3.0.5 to 4.0.0 ([1055d56](https://github.com/kidager/jacem.chaieb.me/commit/1055d562a9e38aa1562ac5951e8acb076da295b1))
+* bump the minor-versions group across 1 directory with 8 updates ([b40064e](https://github.com/kidager/jacem.chaieb.me/commit/b40064ef31f50f163b47b9a656c69aed14ea2fbd))
+
+
+### Build System
+
+* **deps:** bump vite ([9a46659](https://github.com/kidager/jacem.chaieb.me/commit/9a46659fe38a37a6f0c828b1456d65e5cc5e6cf2))
+
 ## [1.9.1](https://github.com/kidager/jacem.chaieb.me/compare/v1.9.0...v1.9.1) (2026-12-13)
 
 
