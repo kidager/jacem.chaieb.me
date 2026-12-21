@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.9.3](https://github.com/kidager/jacem.chaieb.me/compare/v1.9.2...v1.9.3) (2026-12-21)
+
+
+### Dependencies
+
+* bump sass from 1.109.0 to 2.1.0 ([07b82c9](https://github.com/kidager/jacem.chaieb.me/commit/07b82c98e29630b72b60e9991d7737a119b480e2))
+* bump the minor-versions group with 2 updates ([c90abdf](https://github.com/kidager/jacem.chaieb.me/commit/c90abdf57fc9166f76b8f7f2f04efa860d45207c))
+* bump the minor-versions group with 2 updates ([0efa040](https://github.com/kidager/jacem.chaieb.me/commit/0efa040666cb25bce35be6811b163121a15a4c1f))
+
 ## [1.9.2](https://github.com/kidager/jacem.chaieb.me/compare/v1.9.1...v1.9.2) (2026-12-19)
 
 
