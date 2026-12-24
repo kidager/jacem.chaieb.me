@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.10.0](https://github.com/kidager/jacem.chaieb.me/compare/v1.9.4...v1.10.0) (2026-12-24)
+
+
+### Features
+
+* **seasonal:** gather snow on the page and shake it off ([f1b776c](https://github.com/kidager/jacem.chaieb.me/commit/f1b776c45e5308160a1ad2389580f7d0ad535302))
+
+
+### Dependencies
+
+* bump kidager/actions/token ([b58c4a3](https://github.com/kidager/jacem.chaieb.me/commit/b58c4a3baccd47680ffa30c69dd865139e93dca6))
+* bump three from 0.187.0 to 0.188.0 in the minor-versions group ([087081f](https://github.com/kidager/jacem.chaieb.me/commit/087081f50c02e3369871f1781bcad7cc5a4ef773))
+
 ## [1.9.4](https://github.com/kidager/jacem.chaieb.me/compare/v1.9.3...v1.9.4) (2026-12-22)
 
 
