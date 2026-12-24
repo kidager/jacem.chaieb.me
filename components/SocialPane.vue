@@ -31,6 +31,7 @@ export default {
       :href="link.url"
       :aria-label="link.label"
       target="_blank"
+      data-snow="icon"
     ><component :is="{...link.icon}" /></a>
   </section>
 </template>

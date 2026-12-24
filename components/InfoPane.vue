@@ -1,10 +1,16 @@
 <template>
   <section class="text-center">
-    <h3 class="intro">
+    <h3
+      class="intro"
+      data-snow="text"
+    >
       Computer Science Engineer <br>
       FullStack Web Developer
     </h3>
-    <h4 class="description">
+    <h4
+      class="description"
+      data-snow="text"
+    >
       ✨ Be a light in a too often dim world ✨
     </h4>
   </section>

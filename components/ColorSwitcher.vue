@@ -20,6 +20,7 @@ const nextColorMode = (currentColor) => {
 <template>
   <div
     class="color-switcher"
+    data-snow="box"
     @click="$colorMode.preference = nextColorMode($colorMode.preference)"
   >
     <component :is="components[$colorMode.preference]" />

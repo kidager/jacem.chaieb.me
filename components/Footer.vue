@@ -2,7 +2,7 @@
   <div>
     <footer class="text-center">
       <hr>
-      <h6>
+      <h6 data-snow="text">
         Built with <span>&#128150;</span> using <a
           target="_blank"
           href="https://v3.nuxtjs.org"

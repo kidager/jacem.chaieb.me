@@ -57,6 +57,33 @@ test.describe('Seasonal effect', () => {
     await expect(confetti).toBeAttached()
   })
 
+  test('snow gathers on the page and a shake drops it', async ({ page }) => {
+    await page.clock.install({ time: new Date('2026-12-24T12:00:00') })
+    await page.goto('/')
+    const snow = page.locator('canvas.seasonal-effect[data-mode="snow"]')
+    await expect(snow).toBeAttached()
+    // Piles are measured asynchronously, so advance the page's clock until snow shows up
+    await expect(async () => {
+      await page.clock.runFor(1000)
+      expect(Number(await snow.getAttribute('data-settled'))).toBeGreaterThan(0)
+    }).toPass()
+
+    const sense = (y: number) => snow.evaluate((canvas: HTMLElement, y) => {
+      const accelerationIncludingGravity = { x: 0, y, z: 0 }
+      window.dispatchEvent(Object.assign(new Event('devicemotion'), { accelerationIncludingGravity }))
+      return Number(canvas.dataset.settled)
+    }, y)
+
+    // A phone held upright keeps the snow it had: gravity still points down
+    await page.clock.runFor(5000)
+    const before = await sense(9.8)
+    await page.clock.runFor(1000)
+    expect(await sense(9.8)).toBeGreaterThanOrEqual(before)
+
+    // Read in the same task as the shake, before a new frame can add snow
+    expect(await sense(40)).toBe(0)
+  })
+
   test('does not block clicks', async ({ page }) => {
     await visitOn(page, '2026-12-10T12:00:00')
     await expect(page.locator('.seasonal-effect')).toHaveCSS('pointer-events', 'none')

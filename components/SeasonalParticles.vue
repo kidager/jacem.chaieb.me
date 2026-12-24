@@ -3,6 +3,8 @@
 /* eslint-disable compat/compat */
 import { ref, onMounted, onUnmounted } from 'vue'
 import { useSeasonMotion } from '~/composables/useSeasonMotion'
+import { useSnowPiles } from '~/composables/useSnowPiles'
+import type { Grain, Point } from '~/utils/snowPile'
 
 // intensity: 0..1 share of the full particle count
 const props = defineProps<{ mode: 'snow' | 'confetti', intensity: number }>()
@@ -11,6 +13,12 @@ const CONFETTI_COLORS = ['#ff5722', '#ffc107', '#ffeb3b', '#4caf50', '#00bcd4', 
 // Max sideways wind from the mouse, in px/s: a light breeze, not a gust
 const MAX_WIND = 25
 const MARGIN = 20
+// Pull on loose snow, in px/s² per g
+const GRAIN_GRAVITY = 900
+// Air drag per second for a grain of 1px radius, lower for bigger ones
+const GRAIN_DRAG = 3.5
+// Flakes are mostly air: a shake moves them much less than loose snow
+const FLAKE_JOLT = 0.3
 
 interface Particle {
   x: number
@@ -31,12 +39,19 @@ interface Particle {
   color: string
 }
 
+interface LooseGrain extends Grain {
+  vx: number
+  vy: number
+  drag: number
+}
+
 const canvas = ref<HTMLCanvasElement>()
 const isConfetti = props.mode === 'confetti'
 
 const random = (min: number, max: number) => min + Math.random() * (max - min)
 
 let particles: Particle[] = []
+let grains: LooseGrain[] = []
 let frameId = 0
 let lastTime = 0
 let frameCount = 0
@@ -44,8 +59,35 @@ let snowColor = '#fff'
 let width = 0
 let height = 0
 
-const motion = useSeasonMotion(() => {
-  if (!isConfetti) {return}
+// Snow knocked off the page's elements: it falls out of view without settling again
+const loosen = (released: Grain[], push: Point = { x: 0, y: 0 }) => {
+  for (const grain of released) {
+    // Not every grain catches the push equally, so the pile breaks up instead of moving as a block
+    const share = random(0.3, 1)
+    grains.push({
+      ...grain,
+      vx: push.x * share + random(-15, 15),
+      vy: push.y * share + random(-15, 15),
+      // Limited for the finest grains, to stay stable at low frame rates
+      drag: (GRAIN_DRAG * random(0.7, 1.3)) / Math.max(0.4, grain.radius),
+    })
+  }
+}
+
+const showSettled = () => {
+  if (canvas.value && piles) {canvas.value.dataset.settled = piles.total().toFixed(0)}
+}
+
+const motion = useSeasonMotion((push) => {
+  if (piles) {
+    loosen(piles.shakeOff(), push)
+    showSettled()
+    for (const p of particles) {
+      p.vx += push.x * FLAKE_JOLT
+      p.vy += push.y * FLAKE_JOLT
+    }
+    return
+  }
   // Snow-globe shake: throw every piece in a random direction, gravity brings it back
   for (const p of particles) {
     const angle = random(0, Math.PI * 2)
@@ -54,7 +96,13 @@ const motion = useSeasonMotion(() => {
     p.vy += Math.sin(angle) * force
     p.spin *= 4
   }
+}, (from, to, push) => {
+  if (piles) {loosen(piles.swipe(from, to), push)}
 })
+
+const piles = isConfetti
+  ? null
+  : useSnowPiles(() => ({ x: motion.gravityX, y: motion.gravityY }), () => props.intensity)
 
 const createParticle = (): Particle => {
   const spin = random(-0.6, 0.6)
@@ -80,8 +128,9 @@ const createParticle = (): Particle => {
 const resize = () => {
   if (!canvas.value) {return}
   const ratio = window.devicePixelRatio || 1
-  width = window.innerWidth
-  height = window.innerHeight
+  // Not window.innerWidth: it includes the scrollbar, which would squeeze the drawing
+  width = canvas.value.clientWidth
+  height = canvas.value.clientHeight
   canvas.value.width = width * ratio
   canvas.value.height = height * ratio
   canvas.value.getContext('2d')?.setTransform(ratio, 0, 0, ratio, 0, 0)
@@ -90,6 +139,35 @@ const resize = () => {
   const count = Math.max(5, Math.round(fullCount * props.intensity))
   while (particles.length < count) {particles.push(createParticle())}
   particles.length = count
+}
+
+// Back to the side the snow falls from
+const respawn = (p: Particle) => {
+  p.x = random(0, width)
+  p.y = random(0, height)
+  if (Math.abs(motion.gravityY) >= Math.abs(motion.gravityX)) {
+    p.y = motion.gravityY > 0 ? -MARGIN : height + MARGIN
+  } else {
+    p.x = motion.gravityX > 0 ? -MARGIN : width + MARGIN
+  }
+}
+
+const drawGrains = (ctx: CanvasRenderingContext2D, dt: number) => {
+  const pullX = (motion.gravityX + motion.joltX) * GRAIN_GRAVITY
+  const pullY = (motion.gravityY + motion.joltY) * GRAIN_GRAVITY
+  ctx.beginPath()
+  for (const g of grains) {
+    // Fine grains are held back by the air more, so the snow spreads into powder as it falls
+    g.vx += (pullX - g.vx * g.drag) * dt
+    g.vy += (pullY - g.vy * g.drag) * dt
+    g.x += g.vx * dt
+    g.y += g.vy * dt
+    ctx.moveTo(g.x + g.radius, g.y)
+    ctx.arc(g.x, g.y, g.radius, 0, Math.PI * 2)
+  }
+  ctx.fill()
+  grains = grains.filter((g) =>
+    g.x > -MARGIN && g.x < width + MARGIN && g.y > -MARGIN && g.y < height + MARGIN)
 }
 
 const drawFlake = (ctx: CanvasRenderingContext2D, p: Particle) => {
@@ -128,12 +206,20 @@ const frame = (time: number) => {
   // Follow theme changes without reading styles every frame
   if (frameCount++ % 30 === 0 && canvas.value) {
     snowColor = getComputedStyle(canvas.value).color
+    showSettled()
   }
 
   const windX = motion.wind * MAX_WIND
   ctx.clearRect(0, 0, width, height)
   ctx.strokeStyle = snowColor
   ctx.lineCap = 'round'
+
+  if (piles) {
+    ctx.fillStyle = snowColor
+    loosen(piles.settle(dt))
+    piles.draw(ctx)
+    drawGrains(ctx, dt)
+  }
 
   for (const p of particles) {
     p.phase += p.swaySpeed * dt
@@ -144,8 +230,14 @@ const frame = (time: number) => {
     const catchUp = Math.min(1, p.response * dt)
     p.vx += (targetX - p.vx) * catchUp
     p.vy += (targetY - p.vy) * catchUp
+    if (piles) {
+      p.vx += motion.joltX * GRAIN_GRAVITY * FLAKE_JOLT * dt
+      p.vy += motion.joltY * GRAIN_GRAVITY * FLAKE_JOLT * dt
+    }
+    const from = { x: p.x, y: p.y }
     p.x += p.vx * dt
     p.y += p.vy * dt
+    if (piles?.land(from, p, p.size)) {respawn(p)}
     p.rotation += p.spin * dt
     p.spin += (p.baseSpin - p.spin) * catchUp
 

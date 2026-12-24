@@ -84,6 +84,8 @@ Test viewports: 375px (mobile), 1280px (desktop)
 - `theme.spec.ts` - Color mode toggle functionality
 - `links.spec.ts` - Social link verification
 - `responsive.spec.ts` - Layout at different viewports
+- `seasonal.spec.ts` - December snow and confetti
+- `snow-pile.spec.ts` - Snow gathering logic (no browser page)
 
 ### Running Tests
 
@@ -96,6 +98,11 @@ just test tests/e2e/theme.spec.ts  # Run specific test file
 ### CI
 
 Tests run on every PR via `.github/workflows/e2e-tests.yml`
+
+## Seasonal Effect
+
+In December, snow gathers on every element marked with `data-snow` (`text`, `icon`, `round` or `box`).
+In dev, `?season=snow|confetti|off` and `?day=1..31` preview it, and the `s` key shakes it off.
 
 ## Social Links
 
