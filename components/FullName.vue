@@ -1,5 +1,5 @@
 <template>
-  <h1>
+  <h1 data-snow="text">
     Jacem Chaieb
   </h1>
 </template>

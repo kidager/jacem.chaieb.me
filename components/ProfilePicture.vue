@@ -130,6 +130,7 @@ onUnmounted(() => {
   <div
     ref="containerRef"
     class="profile-picture"
+    data-snow="round"
     @click="handleTap"
   >
     <canvas
