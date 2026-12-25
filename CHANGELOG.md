@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.10.2](https://github.com/kidager/jacem.chaieb.me/compare/v1.10.1...v1.10.2) (2026-12-25)
+
+
+### Continuous Integration
+
+* **dependabot:** monthly updates on the third Sunday ([3a40196](https://github.com/kidager/jacem.chaieb.me/commit/3a40196cedb4adc4767ed99c1b240b5b5725ddd0))
+
 ## [1.10.1](https://github.com/kidager/jacem.chaieb.me/compare/v1.10.0...v1.10.1) (2026-12-25)
 
 
