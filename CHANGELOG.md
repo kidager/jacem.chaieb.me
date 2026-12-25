@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.10.1](https://github.com/kidager/jacem.chaieb.me/compare/v1.10.0...v1.10.1) (2026-12-25)
+
+
+### Dependencies
+
+* bump the minor-versions group with 6 updates ([f5c1b60](https://github.com/kidager/jacem.chaieb.me/commit/f5c1b60e0e2c9470bcaa5ed227e017ee54fc8aa1))
+
 ## [1.10.0](https://github.com/kidager/jacem.chaieb.me/compare/v1.9.4...v1.10.0) (2026-12-24)
 
 
