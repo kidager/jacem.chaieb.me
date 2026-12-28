@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.10.3](https://github.com/kidager/jacem.chaieb.me/compare/v1.10.2...v1.10.3) (2026-12-28)
+
+
+### Dependencies
+
+* bump glob from 15.0.9 to 15.0.10 in the minor-versions group ([ba32cac](https://github.com/kidager/jacem.chaieb.me/commit/ba32cace7c76da63427e26b2082a689c2e6f92bb))
+
 ## [1.10.2](https://github.com/kidager/jacem.chaieb.me/compare/v1.10.1...v1.10.2) (2026-12-28)
 
 
