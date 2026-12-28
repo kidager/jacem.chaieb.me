@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.10.2](https://github.com/kidager/jacem.chaieb.me/compare/v1.10.1...v1.10.2) (2026-12-28)
+
+
+### Bug Fixes
+
+* **seasonal:** brush off only the snow the mouse or finger touches ([5274be1](https://github.com/kidager/jacem.chaieb.me/commit/5274be1583418c456ec6d7d7b7b3342df60c1592))
+
+
+### Continuous Integration
+
+* **dependabot:** monthly updates on the third Sunday ([3a40196](https://github.com/kidager/jacem.chaieb.me/commit/3a40196cedb4adc4767ed99c1b240b5b5725ddd0))
+
 ## [1.10.1](https://github.com/kidager/jacem.chaieb.me/compare/v1.10.0...v1.10.1) (2026-12-25)
 
 
