@@ -5,6 +5,19 @@ const visitOn = async (page: Page, isoDate: string) => {
   await page.goto('/')
 }
 
+const visitWithSnow = async (page: Page) => {
+  await page.clock.install({ time: new Date('2026-12-24T12:00:00') })
+  await page.goto('/')
+  const snow = page.locator('canvas.seasonal-effect[data-mode="snow"]')
+  await expect(snow).toBeAttached()
+  // Piles are measured asynchronously, so advance the page's clock until snow shows up
+  await expect(async () => {
+    await page.clock.runFor(1000)
+    expect(Number(await snow.getAttribute('data-settled'))).toBeGreaterThan(0)
+  }).toPass()
+  return snow
+}
+
 test.describe('Seasonal effect', () => {
   test('snows in December', async ({ page }) => {
     await visitOn(page, '2026-12-10T12:00:00')
@@ -57,16 +70,36 @@ test.describe('Seasonal effect', () => {
     await expect(confetti).toBeAttached()
   })
 
+  test('the mouse only brushes off the snow it touches', async ({ page }) => {
+    const snow = await visitWithSnow(page)
+    await page.clock.runFor(5000)
+    const photo = (await page.locator('[data-snow="round"]').boundingBox())!
+    const middle = photo.x + photo.width / 2
+    const shakeAboveThePage = [100, 300, 100, 300, 100, 300].map((x) => ({ x, y: -500 }))
+    const acrossThePhoto = [
+      { x: middle - 20, y: -500 }, { x: middle - 20, y: photo.y }, { x: middle + 20, y: photo.y },
+    ]
+
+    // All in one task, before a new frame can add snow, and with fixed timestamps so the speed is always the same
+    const settled = await snow.evaluate((canvas: HTMLElement, points) => points.map(({ x, y }, i) => {
+      const event = new MouseEvent('mousemove', { clientX: x, clientY: y })
+      Object.defineProperty(event, 'timeStamp', { value: 1000 + i * 100 })
+      window.dispatchEvent(event)
+      return Number(canvas.dataset.settled)
+    }), [...shakeAboveThePage, ...acrossThePhoto])
+
+    // The first move only tells where the mouse is
+    const [, before, ...shaken] = settled.slice(0, shakeAboveThePage.length)
+    expect(before).toBeGreaterThan(0)
+    expect(shaken).toEqual(shaken.map(() => before))
+
+    const brushed = settled.at(-1)
+    expect(brushed).toBeLessThan(before!)
+    expect(brushed).toBeGreaterThan(0)
+  })
+
   test('snow gathers on the page and a shake drops it', async ({ page }) => {
-    await page.clock.install({ time: new Date('2026-12-24T12:00:00') })
-    await page.goto('/')
-    const snow = page.locator('canvas.seasonal-effect[data-mode="snow"]')
-    await expect(snow).toBeAttached()
-    // Piles are measured asynchronously, so advance the page's clock until snow shows up
-    await expect(async () => {
-      await page.clock.runFor(1000)
-      expect(Number(await snow.getAttribute('data-settled'))).toBeGreaterThan(0)
-    }).toPass()
+    const snow = await visitWithSnow(page)
 
     const sense = (y: number) => snow.evaluate((canvas: HTMLElement, y) => {
       const accelerationIncludingGravity = { x: 0, y, z: 0 }

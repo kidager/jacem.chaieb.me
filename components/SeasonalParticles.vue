@@ -10,8 +10,6 @@ import type { Grain, Point } from '~/utils/snowPile'
 const props = defineProps<{ mode: 'snow' | 'confetti', intensity: number }>()
 
 const CONFETTI_COLORS = ['#ff5722', '#ffc107', '#ffeb3b', '#4caf50', '#00bcd4', '#2196f3', '#9c27b0', '#e91e63']
-// Max sideways wind from the mouse, in px/s: a light breeze, not a gust
-const MAX_WIND = 25
 const MARGIN = 20
 // Pull on loose snow, in px/s² per g
 const GRAIN_GRAVITY = 900
@@ -27,7 +25,7 @@ interface Particle {
   vy: number
   size: number
   fallSpeed: number
-  // How fast the particle catches up with wind and gravity changes, per second
+  // How fast the particle catches up with gravity changes, per second
   response: number
   swayAmplitude: number
   swaySpeed: number
@@ -78,17 +76,20 @@ const showSettled = () => {
   if (canvas.value && piles) {canvas.value.dataset.settled = piles.total().toFixed(0)}
 }
 
-const motion = useSeasonMotion((push) => {
-  if (piles) {
-    loosen(piles.shakeOff(), push)
-    showSettled()
-    for (const p of particles) {
-      p.vx += push.x * FLAKE_JOLT
-      p.vy += push.y * FLAKE_JOLT
-    }
-    return
-  }
-  // Snow-globe shake: throw every piece in a random direction, gravity brings it back
+const dropSnow = () => {
+  if (!piles) {return}
+  loosen(piles.shakeOff())
+  showSettled()
+}
+
+const brushSnow = (from: Point, to: Point, push: Point, radius: number) => {
+  if (!piles) {return}
+  loosen(piles.swipe(from, to, radius), push)
+  showSettled()
+}
+
+// Snow-globe shake: throw every piece in a random direction, gravity brings it back
+const swirlConfetti = () => {
   for (const p of particles) {
     const angle = random(0, Math.PI * 2)
     const force = random(300, 700)
@@ -96,9 +97,12 @@ const motion = useSeasonMotion((push) => {
     p.vy += Math.sin(angle) * force
     p.spin *= 4
   }
-}, (from, to, push) => {
-  if (piles) {loosen(piles.swipe(from, to), push)}
-})
+}
+
+// The mouse or finger only moves the snow it touches, the page itself is not shaken
+const motion = useSeasonMotion(isConfetti
+  ? { onShake: swirlConfetti, onPointerShake: swirlConfetti }
+  : { onShake: dropSnow, onSwipe: brushSnow })
 
 const piles = isConfetti
   ? null
@@ -209,7 +213,6 @@ const frame = (time: number) => {
     showSettled()
   }
 
-  const windX = motion.wind * MAX_WIND
   ctx.clearRect(0, 0, width, height)
   ctx.strokeStyle = snowColor
   ctx.lineCap = 'round'
@@ -224,8 +227,8 @@ const frame = (time: number) => {
   for (const p of particles) {
     p.phase += p.swaySpeed * dt
     const sway = Math.sin(p.phase) * p.swayAmplitude
-    // Sway runs perpendicular to gravity, wind is always horizontal
-    const targetX = motion.gravityX * p.fallSpeed - motion.gravityY * sway + windX
+    // Sway runs perpendicular to gravity
+    const targetX = motion.gravityX * p.fallSpeed - motion.gravityY * sway
     const targetY = motion.gravityY * p.fallSpeed + motion.gravityX * sway
     const catchUp = Math.min(1, p.response * dt)
     p.vx += (targetX - p.vx) * catchUp

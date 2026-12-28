@@ -11,7 +11,6 @@ interface PlacedPile { shape: SolidShape, pile: Pile }
 
 // px of snow per second at full intensity: visible within half a minute
 const DUST_RATE = 0.12
-const SWIPE_RADIUS = 16
 // Most flakes drift past in front, otherwise the photo would shelter everything below it
 const LANDING_CHANCE = 0.35
 
@@ -80,8 +79,8 @@ export function useSnowPiles(gravity: () => Point, intensity: () => number) {
       return true
     }),
     shakeOff: () => collect(releaseAll),
-    swipe: (from: Point, to: Point) =>
-      collect((pile, o) => releaseAlong(pile, toLocal(from, o), toLocal(to, o), SWIPE_RADIUS)),
+    swipe: (from: Point, to: Point, radius: number) =>
+      collect((pile, o) => releaseAlong(pile, toLocal(from, o), toLocal(to, o), radius)),
     draw: (ctx: CanvasRenderingContext2D) => {
       for (const item of placed) {
         const { x, y } = offset(item)
