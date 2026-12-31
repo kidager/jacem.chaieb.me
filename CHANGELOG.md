@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.10.4](https://github.com/kidager/jacem.chaieb.me/compare/v1.10.3...v1.10.4) (2026-12-31)
+
+
+### Build System
+
+* **deps:** bump node-forge ([e60cd54](https://github.com/kidager/jacem.chaieb.me/commit/e60cd5465396037a5eaef25756b62786f340fff3))
+
 ## [1.10.3](https://github.com/kidager/jacem.chaieb.me/compare/v1.10.2...v1.10.3) (2026-12-28)
 
 
